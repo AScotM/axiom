@@ -1,0 +1,8 @@
+# Axiom v1.0.0
+Read-only Linux system consistency auditor. Python 3 standard library; GPL-3.0-or-later.
+
+Run `python3 main.py --dashboard`, `--explain`, `--only kernel storage`, `--snapshot baseline.json`, `--compare baseline.json`, `--watch --interval 10 --count 3`, or `--self-test`. JSON output: `--format json` (one object per cycle in watch mode). `--audit` returns 1 for warnings or failures in the final cycle, 2 for input errors. No automatic remediation.
+
+Score is the mean of evaluated assertions (pass=1, warn=0.5, fail=0); unknown checks are excluded and coverage is reported separately. It is not a security certification. Dashboard is a plain terminal report. Snapshot hashes detect accidental changes, not malicious tampering. Comparison checks host name, state transitions and readable configuration hashes, not all evidence changes. Snapshot paths are overwritten atomically. Reports may contain sensitive process paths and network information; review before sharing.
+
+Initial scope: kernel package membership (not newest kernel selection), failed systemd units, deleted process mappings, fstab target presence, SELinux configuration, socket inventory, package inventory, current cgroup memory, enabled service inventory and selected configuration hashes. Firewall reachability, RPM file integrity, restart loops, full dependency graphs and ancestor cgroup limits are not evaluated. Permissions and namespaces limit visibility. RPM and Debian support are best effort; live distro validation is required. Commands have 15-second timeouts but output is buffered. No external Python dependencies.
